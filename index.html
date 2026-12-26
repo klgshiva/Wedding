@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archana &amp; Gangotri · 18 January 2027</title>
+<meta property="og:title" content="Archana &amp; Gangotri · 18 January 2027">
+<meta property="og:description" content="Wedding invitation">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7b0f1e;--red2:#96192b;--ivory:#fbf5e9;--blush:#f2c9c4;--blush2:#e8aaa6;--ink:#4a0a13}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#3d060d;font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink);font-size:18px}
+body.locked{overflow:hidden}
+[hidden]{display:none!important}
+.wrap{max-width:360px;margin:0 auto;background:var(--ivory);overflow:hidden;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* cut paper layers */
+.sheet{position:relative;padding:44px 20px 36px;text-align:center;filter:drop-shadow(0 -4px 5px rgba(60,0,10,.28))}
+.sheet>.paper{position:absolute;inset:0;z-index:-1;clip-path:polygon(0 18px,8% 8px,17% 16px,27% 4px,38% 14px,50% 2px,62% 14px,73% 4px,83% 16px,92% 8px,100% 18px,100% 100%,0 100%)}
+.sheet+.sheet{margin-top:-18px}
+.ivory .paper{background:var(--ivory)}
+.blush .paper{background:var(--blush)}
+.red{color:var(--ivory)}.red .paper{background:var(--red)}
+h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:38px;margin-bottom:12px}
+.name{font-family:"Great Vibes",cursive;font-size:76px;line-height:1.1;color:var(--red);text-shadow:2px 3px 0 var(--blush);overflow-wrap:anywhere}
+.amp{font-family:"Great Vibes",cursive;font-size:38px;color:var(--blush2)}
+.small{letter-spacing:3px;text-transform:uppercase;font-size:14px}
+.pill{display:block;width:100%;margin:12px auto 0;padding:12px;border:0;border-radius:40px;background:var(--red);color:var(--ivory);font-weight:700;text-decoration:none;text-align:center;box-shadow:0 4px 0 var(--blush2),0 7px 10px rgba(60,0,10,.25)}
+.pill small{display:block;font-weight:500;font-size:14px;opacity:.85}
+.pill.light{background:var(--ivory);color:var(--red)}
+.flowers{display:block;width:100%;height:auto}
+
+/* events */
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 40px 16px;margin:0 -20px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:center;background:var(--ivory);color:var(--ink);border-radius:120px 120px 16px 16px;padding:22px 16px 20px;box-shadow:0 0 0 6px var(--blush),0 10px 14px rgba(0,0,0,.3);margin:6px 0}
+.card svg{width:74px;height:74px}
+.card h3{font-family:"Great Vibes",cursive;font-weight:400;font-size:40px;color:var(--red)}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--blush);opacity:.4}
+.dots i.on{opacity:1}
+
+/* form */
+label{display:block;text-align:left;font-weight:700;margin:12px 4px 4px}
+input[type=text],input[type=password],input[type=number]{width:100%;padding:11px 14px;border:2px solid var(--blush2);border-radius:12px;background:#fff;color:var(--ink)}
+.choice{display:flex;gap:10px;margin-top:14px}
+.choice label{flex:1;margin:0;text-align:center;border:2px solid var(--red);border-radius:12px;padding:10px;background:var(--ivory)}
+.choice input{accent-color:var(--red)}
+.status{margin-top:16px;font-weight:700;min-height:1.2em}
+
+/* date picker */
+.pop{position:fixed;inset:0;background:rgba(40,0,6,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.pop>div{width:100%;max-width:360px;background:var(--ivory);border-radius:24px 24px 0 0;padding:22px 20px 30px;text-align:center}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:30;background:var(--red);display:flex;align-items:center;justify-content:center;transition:opacity .8s}
+#cover.gone{opacity:0;pointer-events:none}
+#env{position:relative;width:min(300px,86vw);height:200px;border:0;background:none;perspective:900px}
+.back,.front,.flap,.letter{position:absolute}
+.back{inset:0;background:var(--blush2);border-radius:8px;box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.letter{left:16px;right:16px;top:16px;height:170px;background:var(--ivory);border-radius:6px;padding-top:18px;font-family:"Great Vibes",cursive;font-size:30px;line-height:1.2;color:var(--red);z-index:1;transition:transform .8s .55s}
+.front{inset:0;z-index:2;background:var(--blush);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{left:0;top:0;width:100%;height:62%;z-index:3;transform-origin:top;transition:transform .7s,z-index 0s .35s}
+.flap i{position:absolute;inset:0;background:#f7dcd6;clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:absolute;left:50%;bottom:-22px;width:58px;height:58px;margin-left:-29px}
+.hint{position:absolute;left:0;right:0;top:232px;color:var(--ivory);letter-spacing:3px;text-transform:uppercase;font-size:14px}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0}
+.open .letter{transform:translateY(-95px)}
+.petal{position:fixed;top:-30px;z-index:40;width:14px;height:18px;border-radius:80% 0 80% 0;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(620deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}*{transition:none!important}}
+
+#host{padding:50px 20px;text-align:center}
+#total{font-size:90px;font-weight:700;color:var(--red)}
+</style>
+</head>
+<body class="locked">
+
+<!-- drawn flowers, reused below -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="ring"><ellipse cx="0" cy="-24" rx="17" ry="22"/><ellipse cx="0" cy="-24" rx="17" ry="22" transform="rotate(60)"/><ellipse cx="0" cy="-24" rx="17" ry="22" transform="rotate(120)"/><ellipse cx="0" cy="-24" rx="17" ry="22" transform="rotate(180)"/><ellipse cx="0" cy="-24" rx="17" ry="22" transform="rotate(240)"/><ellipse cx="0" cy="-24" rx="17" ry="22" transform="rotate(300)"/></g>
+    <symbol id="bloom" viewBox="-50 -50 100 100">
+      <use href="#ring" fill="#7b0f1e"/>
+      <use href="#ring" fill="#e8aaa6" transform="scale(.68) rotate(30)"/>
+      <use href="#ring" fill="#fbf5e9" transform="scale(.4)"/>
+      <circle r="7" fill="#96192b"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 60 30"><path d="M0 15Q28-10 60 15Q28 40 0 15Z" fill="#8d8a5b"/><path d="M4 15H52" stroke="#fbf5e9" stroke-width="1.5"/></symbol>
+    <symbol id="garland" viewBox="0 0 360 110">
+      <use href="#leaf" x="52" y="30" width="70" height="35" transform="rotate(12 87 47)"/>
+      <use href="#leaf" x="238" y="30" width="70" height="35" transform="rotate(168 273 47)"/>
+      <use href="#bloom" x="-28" y="-30" width="110" height="110"/>
+      <use href="#bloom" x="48" y="-12" width="60" height="60"/>
+      <use href="#bloom" x="278" y="-30" width="110" height="110"/>
+      <use href="#bloom" x="252" y="-12" width="60" height="60"/>
+      <use href="#bloom" x="150" y="8" width="60" height="60"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="cover">
+  <button id="env" aria-label="Open invitation">
+    <span class="back"></span>
+    <span class="letter">Archana<br>&amp; Gangotri</span>
+    <span class="front"></span>
+    <span class="flap"><i></i><svg class="seal"><use href="#bloom"/></svg></span>
+    <span class="hint">Tap to open</span>
+  </button>
+</div>
+
+<main class="wrap" id="invite">
+  <section class="sheet ivory" style="padding:0 0 46px;filter:none">
+    <div class="paper"></div>
+    <svg class="flowers" viewBox="0 0 360 110"><use href="#garland"/></svg>
+    <p class="small">Wedding invitation</p>
+    <h1><div class="name">Archana</div><div class="amp">&amp;</div><div class="name">Gangotri</div></h1>
+    <div style="padding:0 24px">
+      <button class="pill" data-event="1">Monday, 18 January 2027<small>Tap to add to calendar</small></button>
+      <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Ekta%20Press%2C%20Krishnanagar%2C%20Nepal">Ekta Press, Krishnanagar<small>Tap for Google Maps</small></a>
+    </div>
+  </section>
+
+  <section class="sheet red">
+    <div class="paper"></div>
+    <h2>Events</h2>
+    <div class="cards" id="cards">
+      <article class="card"><svg><use href="#bloom"/></svg><h3>Haldi</h3><p>Sunday, 17 January</p><button class="pill" data-event="0">Add to calendar</button></article>
+      <article class="card"><svg><use href="#bloom"/></svg><h3>Marriage</h3><p>Monday, 18 January</p><button class="pill" data-event="1">Add to calendar</button></article>
+      <article class="card"><svg><use href="#bloom"/></svg><h3>Vidai</h3><p>Tuesday, 19 January</p><button class="pill" data-event="2">Add to calendar</button></article>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+    <p class="small" style="margin-top:8px">Swipe</p>
+  </section>
+
+  <section class="sheet blush">
+    <div class="paper"></div>
+    <h2>RSVP</h2>
+    <form id="rsvp">
+      <label for="name">Your full name</label>
+      <input type="text" id="name" maxlength="60" autocomplete="name" required>
+      <div class="choice">
+        <label><input type="radio" name="coming" value="yes" required> Yes</label>
+        <label><input type="radio" name="coming" value="no"> No</label>
+      </div>
+      <div id="countBox">
+        <label for="count">How many people, including you?</label>
+        <input type="number" id="count" min="1" max="20" value="1" inputmode="numeric">
+      </div>
+      <button class="pill" type="submit" value="save">Send reply</button>
+      <button class="pill light" type="submit" value="wa">Reply on WhatsApp</button>
+    </form>
+    <p class="status" id="status" role="status"></p>
+    <div id="waLinks"></div>
+  </section>
+
+  <section class="sheet ivory" style="padding-bottom:0">
+    <div class="paper"></div>
+    <p class="name" style="font-size:44px">Archana &amp; Gangotri</p>
+    <svg class="flowers" viewBox="0 0 360 110" style="transform:scaleY(-1)"><use href="#garland"/></svg>
+  </section>
+</main>
+
+<main class="wrap" id="host" hidden>
+  <h2>Guest total</h2>
+  <form id="hostForm">
+    <label for="pw">Password</label>
+    <input type="password" id="pw" required autocomplete="current-password">
+    <button class="pill" type="submit">Show total</button>
+  </form>
+  <p class="status" id="hostStatus" role="status"></p>
+  <div id="total"></div>
+</main>
+
+<div class="pop" id="pop" hidden>
+  <div>
+    <h2 id="popTitle"></h2>
+    <a class="pill" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+    <a class="pill" id="ics">Calendar file (.ics)</a>
+    <button class="pill light" id="close">Close</button>
+  </div>
+</div>
+
+<script>
+// ▼▼▼ PASTE YOUR APPS SCRIPT WEB APP LINK BETWEEN THE QUOTES ▼▼▼
+const SCRIPT_URL = "";
+// ▲▲▲ it ends in /exec ▲▲▲
+
+const PHONES = ["9779847085064", "9779822977374", "9779807461919"];
+const VENUE = "Ekta Press, Krishnanagar";
+const EVENTS = [
+  {name:"Haldi",    start:"20270117", end:"20270118", place:""},
+  {name:"Marriage", start:"20270118", end:"20270119", place:VENUE},
+  {name:"Vidai",    start:"20270119", end:"20270120", place:""}
+];
+const $ = id => document.getElementById(id);
+
+/* private page: add #host to the end of your website link */
+function route(){
+  const isHost = location.hash === "#host";
+  $("host").hidden = !isHost;
+  $("invite").hidden = isHost;
+  $("cover").hidden = isHost;
+  document.body.classList.toggle("locked", !isHost && !$("cover").classList.contains("gone"));
+}
+addEventListener("hashchange", route);
+route();
+
+/* envelope and petals */
+$("env").onclick = () => {
+  $("env").classList.add("open");
+  $("env").disabled = true;
+  const colours = ["#7b0f1e","#f2c9c4","#e8aaa6","#fbf5e9","#96192b"];
+  for (let i = 0; i < 45; i++) {
+    const p = document.createElement("i");
+    p.className = "petal";
+    p.style.left = Math.random()*100 + "vw";
+    p.style.background = colours[i % colours.length];
+    p.style.setProperty("--dx", (Math.random()*120-60) + "px");
+    p.style.animationDuration = 2.5 + Math.random()*2 + "s";
+    p.style.animationDelay = Math.random()*1.5 + "s";
+    p.onanimationend = () => p.remove();
+    document.body.appendChild(p);
+  }
+  setTimeout(() => { $("cover").classList.add("gone"); document.body.classList.remove("locked"); }, 1900);
+  setTimeout(() => { $("cover").style.display = "none"; }, 2800);
+};
+
+/* calendar */
+document.querySelectorAll("[data-event]").forEach(b => b.onclick = () => {
+  const e = EVENTS[b.dataset.event];
+  const title = e.name + ": Archana & Gangotri";
+  $("popTitle").textContent = e.name;
+  $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title)
+    + "&dates=" + e.start + "/" + e.end + (e.place ? "&location=" + encodeURIComponent(e.place) : "");
+  const esc = s => s.replace(/([,;\\])/g, "\\$1");
+  const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding invite//EN","BEGIN:VEVENT",
+    "UID:" + e.name.toLowerCase() + "-" + e.start + "@wedding-invite","DTSTAMP:20261226T000000Z",
+    "DTSTART;VALUE=DATE:" + e.start,"DTEND;VALUE=DATE:" + e.end,"SUMMARY:" + esc(title),
+    e.place ? "LOCATION:" + esc(e.place) : "","END:VEVENT","END:VCALENDAR"].filter(Boolean);
+  $("ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n") + "\r\n");
+  $("ics").download = e.name + ".ics";
+  $("pop").hidden = false;
+});
+$("close").onclick = () => $("pop").hidden = true;
+$("pop").onclick = ev => { if (ev.target === $("pop")) $("pop").hidden = true; };
+
+/* swipe dots */
+$("cards").onscroll = () => {
+  const cards = [...$("cards").children];
+  const i = Math.round($("cards").scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft));
+  [...$("dots").children].forEach((d, n) => d.classList.toggle("on", n === i));
+};
+
+/* talk to Google Sheet. A normal request, so the answer can be read. */
+async function callScript(data){
+  if (!SCRIPT_URL) throw new Error("not-connected");
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 25000);
+  try {
+    const r = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(data), signal:stop.signal});
+    if (!r.ok) throw new Error("bad-response");
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+
+/* RSVP */
+const form = $("rsvp");
+form.onchange = form.oninput = ev => {
+  const no = form.coming.value === "no";
+  $("countBox").hidden = no;
+  $("count").disabled = no;
+  $("waLinks").textContent = "";
+  $("status").textContent = "";
+};
+form.onsubmit = async ev => {
+  ev.preventDefault();
+  const useWa = ev.submitter && ev.submitter.value === "wa";
+  const name = $("name").value.trim().replace(/\s+/g, " ");
+  const coming = form.coming.value;
+  const count = coming === "yes" ? Number($("count").value) : 0;
+  $("waLinks").textContent = "";
+  if (!name) { $("status").textContent = "Please type your name."; return; }
+  if (coming === "yes" && !(Number.isInteger(count) && count >= 1 && count <= 20)) { $("status").textContent = "Head count must be 1 to 20."; return; }
+  const buttons = form.querySelectorAll("button");
+  buttons.forEach(b => b.disabled = true);
+  $("status").textContent = "Sending…";
+  try {
+    const res = await callScript({action:"rsvp", name, coming, count});
+    if (res.ok !== true || res.saved !== true) throw new Error("refused");
+    $("status").textContent = "Your reply is saved. Thank you!";
+    if (useWa) {
+      $("status").textContent = "Your reply is saved. Now tap one number to send it on WhatsApp:";
+      const msg = "RSVP from " + name + ": " + (coming === "yes" ? "Yes, " + count + " coming." : "No, cannot come.");
+      PHONES.forEach(n => {
+        const a = document.createElement("a");
+        a.className = "pill"; a.target = "_blank"; a.rel = "noopener";
+        a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
+        a.textContent = "WhatsApp +" + n;
+        $("waLinks").appendChild(a);
+      });
+    }
+  } catch (err) {
+    $("status").textContent = err.message === "not-connected"
+      ? "RSVP is not connected yet."
+      : "We could not confirm your reply. Please check the internet and try again.";
+  }
+  buttons.forEach(b => b.disabled = false);
+};
+
+/* private page */
+$("hostForm").onsubmit = async ev => {
+  ev.preventDefault();
+  $("total").textContent = "";
+  $("hostStatus").textContent = "Checking…";
+  try {
+    const res = await callScript({action:"total", password:$("pw").value});
+    if (res.ok !== true) { $("hostStatus").textContent = res.error || "Not allowed."; return; }
+    $("total").textContent = res.guests;
+    $("hostStatus").textContent = "guests coming · " + res.yes + " yes replies · " + res.no + " no replies";
+  } catch (err) {
+    $("hostStatus").textContent = err.message === "not-connected" ? "Not connected yet." : "Could not reach the Sheet. Try again.";
+  }
+};
+</script>
+</body>
+</html>
